@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Поиск магазинов по цене товара</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      padding: 20px;
+    }
+
+    .product-price {
+      font-weight: bold;
+      color: #198754;
+    }
+
+    .in-stock {
+      color: #198754;
+      font-weight: 500;
+    }
+
+    .out-of-stock {
+      color: #dc3545;
+      font-weight: 500;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1 class="mb-4">Поиск магазинов по цене товара</h1>
+
+  <!-- Форма поиска -->
+  <form th:action="@{/sorted/stores-by-price}" method="get" class="mb-4 row g-3 align-items-end">
+    <div class="col-md-4">
+      <label for="productName" class="form-label">Выберите товар</label>
+      <select name="productName" id="productName" class="form-select">
+        <option value="">-- Выберите товар --</option>
+        <option th:each="product : ${productNames}"
+                th:value="${product.name}"
+                th:text="${product.name}"
+                th:selected="${product.name == selectedProduct}">
+        </option>
+      </select>
+    </div>
+
+    <div class="col-md-3">
+      <label for="maxRetailPrice" class="form-label">Максимальная цена (₽)</label>
+      <input type="number"
+             name="maxRetailPrice"
+             id="maxRetailPrice"
+             class="form-control"
+             th:value="${selectedMaxPrice}"
+             step="0.01"
+             min="0"
+             required>
+    </div>
+
+    <div class="col-md-3">
+      <label for="direction" class="form-label">Сортировка</label>
+      <select name="direction" id="direction" class="form-select">
+        <option value="ASC" th:selected="${selectedDirection == 'ASC'}">По названию (А-Я) ↑</option>
+        <option value="DESC" th:selected="${selectedDirection == 'DESC'}">По названию (Я-А) ↓</option>
+      </select>
+    </div>
+
+    <div class="col-md-2">
+      <button type="submit" class="btn btn-primary w-100">Найти магазины</button>
+    </div>
+  </form>
+
+  <!-- РЕЗУЛЬТАТЫ ПОИСКА - таблица с магазинами -->
+  <div th:if="${not #lists.isEmpty(stores)}">
+    <h3 class="mb-3">
+      Найденные магазины с товаром «<span th:text="${selectedProduct}"></span>»
+      по цене не более <span th:text="${selectedMaxPrice}"></span> ₽
+    </h3>
+
+    <div class="table-responsive">
+      <table class="table table-striped table-hover align-middle">
+        <thead class="table-dark">
+        <tr>
+          <th>Название магазина</th>
+          <th>Адрес</th>
+          <th>Цена на товар</th>
+          <th>Наличие</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="store : ${stores}">
+          <td th:text="${store.name}">Магазин</td>
+          <td th:text="${store.address}">Адрес</td>
+          <td>
+                        <span th:each="product : ${store.products}"
+                              th:if="${product.name == selectedProduct}"
+                              th:text="${product.retailPrice} + ' ₽'"
+                              class="product-price">
+                        </span>
+          </td>
+          <td>
+                        <span th:each="product : ${store.products}"
+                              th:if="${product.name == selectedProduct and product.stockQuantity > 0}"
+                              class="in-stock">
+                            ✓ В наличии (<span th:text="${product.stockQuantity}"></span> шт.)
+                        </span>
+            <span th:each="product : ${store.products}"
+                  th:if="${product.name == selectedProduct and product.stockQuantity == 0}"
+                  class="out-of-stock">
+                            ✗ Нет в наличии
+                        </span>
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Количество найденных магазинов -->
+    <div class="alert alert-secondary mt-3" role="alert">
+      Найдено магазинов: <strong th:text="${#lists.size(stores)}"></strong>
+    </div>
+  </div>
+
+  <!-- Сообщение, если ничего не найдено -->
+  <div th:if="${#lists.isEmpty(stores) and selectedProduct != null}" class="alert alert-warning" role="alert">
+    Магазины с товаром «<span th:text="${selectedProduct}"></span>»
+    по цене до <span th:text="${selectedMaxPrice}"></span> ₽ не найдены.
+  </div>
+
+  <!-- Подсказка при первом открытии -->
+  <div th:if="${selectedProduct == null}" class="alert alert-info" role="alert">
+    <i class="bi bi-info-circle-fill"></i> Выберите товар и укажите максимальную цену для поиска.
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
