@@ -1,10 +1,200 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <title>БЫТОВАЯ ТЕХНИКА</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>Главная | Панель управления</title>
+
+    <!-- Bootstrap 5 + Icons + Google Fonts (Inter) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f8f9fc 0%, #eef2f7 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+        }
+
+        /* Карточки-навигации */
+        .card-dashboard {
+            border: none;
+            border-radius: 32px;
+            background: rgba(255, 255, 255, 0.96);
+            transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+            box-shadow: 0 15px 35px -12px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .card-dashboard:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 45px -15px rgba(0, 0, 0, 0.2);
+            background: white;
+        }
+
+        .card-icon {
+            background: linear-gradient(145deg, #f0f4ff, #e6ecfc);
+            width: 90px;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 60px;
+            margin-bottom: 1.5rem;
+            transition: 0.2s;
+        }
+
+        .card-dashboard:hover .card-icon {
+            background: linear-gradient(145deg, #4f46e5, #6366f1);
+            color: white !important;
+        }
+
+        .card-icon i {
+            font-size: 3.2rem;
+        }
+
+        .btn-custom {
+            border-radius: 60px;
+            padding: 12px 28px;
+            font-weight: 600;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .btn-outline-custom {
+            background: transparent;
+            border: 1px solid #e2e8f0;
+            color: #1e293b;
+        }
+
+        .btn-outline-custom:hover {
+            background: #4f46e5;
+            border-color: #4f46e5;
+            color: white;
+            transform: scale(1.02);
+        }
+
+        .badge-feature {
+            background: #eef2ff;
+            color: #4f46e5;
+            font-weight: 500;
+            font-size: 0.8rem;
+            padding: 6px 14px;
+            border-radius: 50px;
+        }
+
+        h1 {
+            font-weight: 800;
+            background: linear-gradient(125deg, #1e293b, #3b4256);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        footer {
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+    </style>
 </head>
 <body>
 
+<div class="container">
+    <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-8">
+            <span class="badge-feature mb-3 d-inline-block">
+                <i class="bi bi-cpu"></i> Добро пожаловать
+            </span>
+            <h1 class="display-4 fw-bold mb-3">Панель управления</h1>
+            <p class="lead text-secondary" style="max-width: 600px; margin: 0 auto;">
+                Выберите модуль для работы: товары или магазины. Управляйте ассортиментом, заказами и аналитикой.
+            </p>
+        </div>
+    </div>
+
+    <div class="row g-5 justify-content-center">
+        <!-- Карточка: Товары -->
+        <div class="col-md-6 col-lg-5">
+            <div class="card-dashboard p-4 p-xl-5 text-center h-100 d-flex flex-column">
+                <div class="card-icon mx-auto text-primary" style="color:#4f46e5;">
+                    <i class="bi bi-box-seam"></i>
+                </div>
+                <h3 class="fw-bold mt-2">Товары</h3>
+                <p class="text-secondary">
+                    Полный CRUD, сортировка, фильтрация, удаление и аналитика продаж. Управляйте каталогом товаров.
+                </p>
+                <div class="mt-auto pt-4">
+                    <div class="d-flex justify-content-center gap-2 mb-3 flex-wrap">
+                        <span class="badge bg-light text-dark rounded-pill"><i class="bi bi-grid"></i> Список</span>
+                        <span class="badge bg-light text-dark rounded-pill"><i class="bi bi-funnel"></i> Выборка</span>
+                        <span class="badge bg-light text-dark rounded-pill"><i class="bi bi-trash"></i> Удаление</span>
+                        <span class="badge bg-light text-dark rounded-pill"><i class="bi bi-graph-up"></i> Продажи</span>
+                    </div>
+                    <a href="/products" class="btn btn-custom btn-outline-custom w-100">
+                        <i class="bi bi-arrow-right-circle me-2"></i> Перейти к товарам
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Карточка: Магазины -->
+        <div class="col-md-6 col-lg-5">
+            <div class="card-dashboard p-4 p-xl-5 text-center h-100 d-flex flex-column">
+                <div class="card-icon mx-auto text-primary" style="color:#1f6392;">
+                    <i class="bi bi-shop"></i>
+                </div>
+                <h3 class="fw-bold mt-2">Магазины</h3>
+                <p class="text-secondary">
+                    Список всех магазинов, поиск по цене товара, сортировка по рейтингу и местоположению.
+                </p>
+                <div class="mt-auto pt-4">
+                    <div class="d-flex justify-content-center gap-2 mb-3 flex-wrap">
+                        <span class="badge bg-light text-dark rounded-pill"><i class="bi bi-building"></i> Все магазины</span>
+                        <span class="badge bg-light text-dark rounded-pill"><i class="bi bi-cash-stack"></i> Поиск по цене</span>
+                        <span class="badge bg-light text-dark rounded-pill"><i class="bi bi-star"></i> Рейтинг</span>
+                    </div>
+                    <a href="/stores" class="btn btn-custom btn-outline-custom w-100">
+                        <i class="bi bi-arrow-right-circle me-2"></i> Перейти к магазинам
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Дополнительная информация -->
+    <div class="row mt-5">
+        <div class="col-12 text-center">
+            <div class="bg-white rounded-4 p-4 shadow-sm">
+                <i class="bi bi-info-circle-fill text-primary me-2"></i>
+                <span class="text-secondary">Актуальные данные синхронизируются с базой в реальном времени.</span>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center mt-5 pt-3">
+        <p class="mb-0">
+            <i class="bi bi-bootstrap-fill me-1 text-primary"></i> Bootstrap 5 •
+            <i class="bi bi-database"></i> Управление данными •
+            <i class="bi bi-graph-up"></i> Аналитика
+        </p>
+        <p class="small text-muted mt-2">
+            © Панель управления – эффективный инструмент для бизнеса
+        </p>
+    </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

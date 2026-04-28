@@ -1,4 +1,4 @@
-package ru.kovalerov.application.models;
+package ru.kovalerov.application.entity;
 
 
 import jakarta.persistence.*;
@@ -25,7 +25,7 @@ public class Supplier {
 
     private String email;
 
-    private String inn;           // ИНН
+    private String inn; // ИНН
 
     @OneToMany(mappedBy = "supplier")
     private List<Product> products = new ArrayList<>();

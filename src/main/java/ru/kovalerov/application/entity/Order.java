@@ -1,4 +1,4 @@
-package ru.kovalerov.application.models;
+package ru.kovalerov.application.entity;
 
 
 import jakarta.persistence.*;

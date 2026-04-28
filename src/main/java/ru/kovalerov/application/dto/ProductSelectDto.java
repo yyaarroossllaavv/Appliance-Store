@@ -8,9 +8,8 @@ import lombok.Data;
 public class ProductSelectDto {
     private Long id;
     private String name;
-    private String article;       // опционально, можно показать в скобках
+    private String article;
 
-    // Для отображения в select: будет "id - name (article)"
     @Override
     public String toString() {
         return id + " - " + name + (article != null ? " (" + article + ")" : "");

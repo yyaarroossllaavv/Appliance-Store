@@ -31,7 +31,7 @@
   <h1 class="mb-4">Поиск магазинов по цене товара</h1>
 
   <!-- Форма поиска -->
-  <form th:action="@{/sorted/stores-by-price}" method="get" class="mb-4 row g-3 align-items-end">
+  <form th:action="@{/stores/by-price}" method="get" class="mb-4 row g-3 align-items-end">
     <div class="col-md-4">
       <label for="productName" class="form-label">Выберите товар</label>
       <select name="productName" id="productName" class="form-select">
@@ -129,6 +129,18 @@
   <!-- Подсказка при первом открытии -->
   <div th:if="${selectedProduct == null}" class="alert alert-info" role="alert">
     <i class="bi bi-info-circle-fill"></i> Выберите товар и укажите максимальную цену для поиска.
+  </div>
+</div>
+
+<div class="container">
+  <div class="row">
+    <div class="col-12 text-center">
+      <div class="mt-3">
+        <a href="/stores" class="btn btn-outline-secondary rounded-pill">
+          Назад
+        </a>
+      </div>
+    </div>
   </div>
 </div>
 

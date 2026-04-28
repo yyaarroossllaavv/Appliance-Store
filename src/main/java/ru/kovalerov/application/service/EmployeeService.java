@@ -1,10 +1,10 @@
-package ru.kovalerov.application.services;
+package ru.kovalerov.application.service;
 
 
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import ru.kovalerov.application.dto.EmployeeDto;
-import ru.kovalerov.application.models.Employee;
+import ru.kovalerov.application.entity.Employee;
 import ru.kovalerov.application.repository.EmployeeRepository;
 
 @Service

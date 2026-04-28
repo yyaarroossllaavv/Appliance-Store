@@ -2,7 +2,7 @@ package ru.kovalerov.application.mapper;
 
 import org.springframework.stereotype.Component;
 import ru.kovalerov.application.dto.ProductDto;
-import ru.kovalerov.application.models.Product;
+import ru.kovalerov.application.entity.Product;
 
 @Component
 public class ProductMapper {

@@ -4,9 +4,10 @@ import lombok.Data;
 
 import java.math.BigDecimal;
 
-// Обновлённый класс формы
 @Data
 public class SearchForm {
-    private Long productId;         // id выбранного товара из select
+
+    private Long productId;
+
     private BigDecimal maxPrice;
 }
